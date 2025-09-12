@@ -1,0 +1,30 @@
+<%= form_with(model: book, local: true, html: { class: "needs-validation" }) do |form| %>
+  <% if book.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(book.errors.count, "error") %> prohibited this book from being saved:</h4>
+      <ul>
+        <% book.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control", placeholder: "Enter book title" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :author, class: "form-label" %>
+    <%= form.text_field :author, class: "form-control", placeholder: "Enter author name" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :review, class: "form-label" %>
+    <%= form.text_area :review, class: "form-control", rows: 5, placeholder: "Write your review here..." %>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>
